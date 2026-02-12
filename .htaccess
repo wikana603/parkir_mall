@@ -1,0 +1,9 @@
+RewriteEngine On
+
+# Prevent direct access to app folder
+RewriteRule ^app/(.*)$ index.php [L,R=404]
+
+# Route all requests through index.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ public/index.php?url=$1 [QSA,L]
